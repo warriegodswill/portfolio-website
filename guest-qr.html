@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solvelab QR Guest-Service System</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a84c;--gold-light:#e8c97a;--black:#000;--white:#fff;--white-dim:rgba(255,255,255,0.7)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:'Montserrat',sans-serif;line-height:1.6;padding:40px 20px}
+.project-container{max-width:1000px;margin:0 auto}
+h1{color:var(--gold);margin-bottom:16px;text-align:center;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.25}
+h2{margin-top:36px;margin-bottom:10px;color:var(--gold);font-size:clamp(1.3rem,3vw,1.9rem)}
+p,ul{color:var(--white-dim);font-size:1rem}
+ul{margin-left:22px;margin-top:8px}
+li{margin-bottom:6px}
+.lead{font-size:1.12rem;max-width:85%;margin:0 auto 24px;text-align:center}
+.tags{margin:0 0 20px;text-align:center}
+.tags span{display:inline-block;border:1px solid rgba(201,168,76,.4);padding:4px 10px;margin:4px;font-size:.68rem;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.btn{padding:10px 24px;border:1px solid var(--gold);color:var(--gold);font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:24px;transition:background .25s,color .25s}
+.btn:hover{background:var(--gold);color:var(--black)}
+.back-btn{display:inline-block;color:var(--gold);text-decoration:none;font-size:.7rem;letter-spacing:.2em;margin:0 0 30px;padding:10px 20px;border:1px solid var(--gold)}
+.back-btn:hover{background:var(--gold);color:var(--black)}
+.project-img{width:100%;margin-top:20px;border:1px solid rgba(201,168,76,.2)}
+.shots{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:16px}
+.shots figure{flex:1 1 300px}
+.shots .phone{flex:0 1 240px}
+figcaption{font-size:.8rem;color:var(--white-dim);margin-top:6px}
+.note{border:1px solid rgba(201,168,76,.3);background:rgba(201,168,76,.05);padding:14px 18px;margin-top:20px;font-size:.9rem;color:var(--white-dim)}
+</style>
+</head>
+<body>
+<div class="project-container">
+  <a href="index.html#projects" class="back-btn">&larr; Back to Projects</a>
+
+  <h1>Solvelab QR Guest-Service System</h1>
+  <p class="lead">A QR-based platform for hotels and serviced apartments: guests scan a code to order or request help, and the right team responds, with every request timed and recorded.</p>
+  <div class="tags"><span>Next.js</span><span>TypeScript</span><span>SQLite</span><span>Dashboards</span><span>Hospitality</span></div>
+
+  <div class="note">Status: working prototype running on sample data (no real guests or hotels yet). I am preparing 30-day pilots with hotels in Uyo.</div>
+
+  <h2>The problem</h2>
+  <p>In many hotels, guest requests arrive by phone call, WhatsApp or a paper log. Requests get lost, nobody knows how long they waited, and managers cannot see which department is slow.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Guests:</strong> scan the QR code in a room, apartment or lounge table. No app to install. They order food and drinks, or request housekeeping, laundry or maintenance.</li>
+    <li><strong>Staff:</strong> each department sees its own live queue, with response-time targets and an alert when a new order arrives.</li>
+    <li><strong>Managers:</strong> see open and overdue requests, average response time and revenue by department, with weekly, monthly and yearly reports.</li>
+    <li><strong>Escalation:</strong> a request that sits too long is flagged for the manager.</li>
+  </ul>
+
+  <h2>Screens</h2>
+  <div class="shots">
+    <figure class="phone"><img src="images/solvelab-guest.png" alt="Guest phone screen" class="project-img"><figcaption>Guest screen (phone)</figcaption></figure>
+    <figure><img src="images/solvelab-staff.png" alt="Staff dashboard" class="project-img"><figcaption>Staff dashboard</figcaption></figure>
+    <figure><img src="images/solvelab-manager.png" alt="Manager dashboard" class="project-img"><figcaption>Manager dashboard</figcaption></figure>
+  </div>
+
+  <h2>Engineering</h2>
+  <ul>
+    <li>Prices are calculated on the server, so a guest cannot change an order total.</li>
+    <li>Role-based staff accounts, with passwords stored hashed and sign-out on password reset.</li>
+    <li>Automated daily database backups, with restore and manager download.</li>
+    <li>16 automated tests covering pricing, account rules, menu import and report windows.</li>
+    <li>White-label design: one config file sets a client's name, colours, departments and prices.</li>
+  </ul>
+
+  <p style="margin-top:20px">Screenshots show a demo hotel with sample data.</p>
+
+</div>
+</body>
+</html>
